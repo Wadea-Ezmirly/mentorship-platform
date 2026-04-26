@@ -8,7 +8,7 @@ export default function SessionsPage() {
   const [sessions, setSessions] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/sessions/user/${MENTEE_ID}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/sessions/user/${MENTEE_ID}`)
       .then((r) => r.json())
       .then(setSessions);
   }, []);

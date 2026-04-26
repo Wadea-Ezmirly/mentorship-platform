@@ -12,13 +12,13 @@ export default function BookPage({ params }) {
   const [booked, setBooked] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/mentors/${id}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/mentors/${id}`)
       .then((r) => r.json())
       .then(setMentor);
   }, [id]);
 
   const createSession = async () => {
-    const res = await fetch('http://localhost:5000/api/sessions/book', {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/sessions/book`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -35,7 +35,7 @@ export default function BookPage({ params }) {
   const createOrder = async () => {
     const sId = await createSession();
     setSessionId(sId);
-    const res = await fetch('http://localhost:5000/api/payments/create-order', {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/payments/create-order`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

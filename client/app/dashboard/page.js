@@ -20,7 +20,7 @@ export default function Dashboard() {
   const [quizDone, setQuizDone] = useState(false);
 
   const fetchData = async () => {
-    const res = await fetch(`http://localhost:5000/api/dashboard/${MENTEE_ID}`);
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/${MENTEE_ID}`);
     const json = await res.json();
     setData(json);
   };
@@ -29,7 +29,7 @@ export default function Dashboard() {
 
   const addGoal = async () => {
     if (!newGoal.trim()) return;
-    await fetch('http://localhost:5000/api/dashboard/goals', {
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/goals`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mentee_id: MENTEE_ID, title: newGoal }),
@@ -39,7 +39,7 @@ export default function Dashboard() {
   };
 
   const updateGoal = async (id, status) => {
-    await fetch(`http://localhost:5000/api/dashboard/goals/${id}`, {
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/goals/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
@@ -53,7 +53,7 @@ export default function Dashboard() {
     if (quizStep + 1 >= QUIZ_QUESTIONS.length) {
       const total = QUIZ_QUESTIONS.length * 3;
       const finalScore = answers.reduce((a, b) => a + b, 0);
-      fetch('http://localhost:5000/api/dashboard/quiz', {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/quiz`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mentee_id: MENTEE_ID, score: finalScore, total }),

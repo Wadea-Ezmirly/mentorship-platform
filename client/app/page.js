@@ -11,8 +11,8 @@ export default function Home() {
     setLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:5000/api/mentors/search?specialty=${specialty}`
-      );
+  `${process.env.NEXT_PUBLIC_API_URL}/api/mentors/search?specialty=${specialty}`
+);
       const data = await res.json();
       setMentors(data);
     } catch (err) {
